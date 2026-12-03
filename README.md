@@ -13,7 +13,7 @@ The application is intended for demonstration purposes only and must not be used
 - HTML, CSS, and JavaScript
 - xUnit and Moq
 - Git and GitHub
-- GitHub Actions (planned)
+- GitHub Actions
 
 ## Architecture
 
@@ -123,7 +123,8 @@ The project follows an iterative, Agile-inspired development process using:
 
 ## Project Status
 
-Initial application infrastructure is under development.
+Initial application infrastructure is implemented.
+Core functional features are under development.
 
 ## License
 
