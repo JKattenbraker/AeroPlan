@@ -1,0 +1,6 @@
+@AeroPlan.API_HostAddress = http://localhost:5274
+
+GET {{AeroPlan.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
