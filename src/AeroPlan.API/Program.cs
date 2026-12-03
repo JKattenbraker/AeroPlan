@@ -1,23 +1,56 @@
+
+// Create the application builder
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ==================================================
+// SERVICE REGISTRATION
+// ==================================================
 
+// Register API controllers
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+// Register OpenAPI documentation
 builder.Services.AddOpenApi();
 
+// Register standardized API error responses
+builder.Services.AddProblemDetails();
+
+// Build the application
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ==================================================
+// HTTP REQUEST PIPELINE
+// ==================================================
+
+// Handle unhandled application exceptions
+app.UseExceptionHandler();
+
+// Provide standardized responses for HTTP errors
+app.UseStatusCodePages();
+
+// Enable OpenAPI documentation in development
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
+// Redirect HTTP requests to HTTPS
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
+// Enable frontend hosting
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
+// Enable endpoint routing
+app.UseRouting();
+
+// Map controller endpoints
 app.MapControllers();
 
+// Start the application
 app.Run();
+
+// Expose the entry point for integration testing
+public partial class Program
+{
+}
