@@ -1,5 +1,9 @@
 using AeroPlan.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using AeroPlan.API.Middleware;
+using AeroPlan.Core.Interfaces;
+using AeroPlan.Core.Services;
+using AeroPlan.Infrastructure.Repositories;
 
 
 // Create the application builder
@@ -18,6 +22,9 @@ builder.Services.AddOpenApi();
 // Register standardized API error responses
 builder.Services.AddProblemDetails();
 
+// Register the global exception handler
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection")
         ?? throw new InvalidOperationException("Connection string: "
@@ -30,6 +37,9 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 builder.Services.AddDbContext<AeroPlanDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+builder.Services.AddScoped<IAircraftRepository, AircraftRepository>();
+builder.Services.AddScoped<IAircraftService, AircraftService>();
 
 
 // Build the application
