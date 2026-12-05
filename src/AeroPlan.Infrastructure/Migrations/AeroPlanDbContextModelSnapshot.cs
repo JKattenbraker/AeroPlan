@@ -58,6 +58,59 @@ namespace AeroPlan.Infrastructure.Migrations
                             t.HasCheckConstraint("CK_Aircraft_Status", "[Status] IN (0, 1)");
                         });
                 });
+
+            modelBuilder.Entity("AeroPlan.Core.Models.FlightPlan", b =>
+                {
+                    b.Property<int>("FlightPlanId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FlightPlanId"));
+
+                    b.Property<int?>("AircraftId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("Revision")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("FlightPlanId");
+
+                    b.HasIndex("AircraftId");
+
+                    b.ToTable("FlightPlans", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_FlightPlans_Revision", "[Revision] >= 1");
+
+                            t.HasCheckConstraint("CK_FlightPlans_Status", "[Status] IN (0, 1, 2)");
+                        });
+                });
+
+            modelBuilder.Entity("AeroPlan.Core.Models.FlightPlan", b =>
+                {
+                    b.HasOne("AeroPlan.Core.Models.Aircraft", "Aircraft")
+                        .WithMany()
+                        .HasForeignKey("AircraftId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Aircraft");
+                });
 #pragma warning restore 612, 618
         }
     }

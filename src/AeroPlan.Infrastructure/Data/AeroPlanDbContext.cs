@@ -11,6 +11,8 @@ namespace AeroPlan.Infrastructure.Data
         }
         public DbSet<Aircraft> Aircraft { get; set; } = null!;
 
+        public DbSet<FlightPlan> FlightPlans { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
