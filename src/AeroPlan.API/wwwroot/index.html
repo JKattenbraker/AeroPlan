@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="AeroPlan simulated flight planning system">
+
+    <title>AeroPlan | Aircraft Management</title>
+
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">✈</div>
+
+                <div>
+                    <div class="brand-name">AeroPlan</div>
+                    <div class="brand-subtitle">
+                        Flight Planning System
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button class="nav-item" disabled>
+                    Dashboard
+                </button>
+
+                <button class="nav-item active"
+                        data-page="aircraft">
+                    Aircraft
+                </button>
+
+                <button class="nav-item" disabled>
+                    Flight Plans
+                </button>
+
+                <button class="nav-item" disabled>
+                    Validation Results
+                </button>
+
+                <button class="nav-item" disabled>
+                    Audit History
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span id="connection-indicator"
+                      class="connection-dot"></span>
+
+                <span id="connection-status">
+                    Connecting...
+                </span>
+            </div>
+
+        </aside>
+
+        <div class="main-layout">
+
+            <header class="topbar">
+                <div id="breadcrumb">
+                    Workspace / Aircraft
+                </div>
+
+                <span class="version-label">
+                    v1.0.0 MVP
+                </span>
+            </header>
+
+            <main id="main-content">
+
+                <section class="page-heading">
+                    <div>
+                        <h1>Aircraft Management</h1>
+
+                        <p>
+                            Manage aircraft records and
+                            operational availability.
+                        </p>
+                    </div>
+
+                    <button class="button button-primary"
+                            id="add-aircraft-button">
+                        + Add Aircraft
+                    </button>
+                </section>
+
+                <section class="statistics-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-label">
+                            Total Aircraft
+                        </div>
+
+                        <div class="stat-value"
+                             id="total-aircraft">—</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-label">
+                            Available
+                        </div>
+
+                        <div class="stat-value text-success"
+                             id="available-aircraft">—</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-label">
+                            Unavailable
+                        </div>
+
+                        <div class="stat-value text-warning"
+                             id="unavailable-aircraft">—</div>
+                    </article>
+
+                </section>
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Aircraft Registry</h2>
+
+                            <p>
+                                View and manage registered aircraft.
+                            </p>
+                        </div>
+
+                        <button class="button button-secondary"
+                                id="refresh-aircraft-button">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="table-toolbar">
+
+                        <input type="search"
+                               id="aircraft-search"
+                               class="form-control search-input"
+                               placeholder="Search aircraft..."
+                               aria-label="Search aircraft">
+
+                        <select id="aircraft-status-filter"
+                                class="form-control"
+                                aria-label="Filter by status">
+
+                            <option value="all">
+                                All statuses
+                            </option>
+
+                            <option value="0">
+                                Available
+                            </option>
+
+                            <option value="1">
+                                Unavailable
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="aircraft-error"
+                         class="error-message"
+                         role="alert"
+                         hidden></div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Model</th>
+                                    <th>Status</th>
+                                    <th>Last Updated</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="aircraft-table-body">
+                                <tr>
+                                    <td colspan="6"
+                                        class="empty-state">
+                                        Loading aircraft...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="table-footer"
+                         id="aircraft-table-count">
+                        Loading...
+                    </div>
+
+                </section>
+
+            </main>
+
+            <footer class="main-footer">
+                AeroPlan — Simulated flight planning application.
+                Not intended for operational aviation use.
+            </footer>
+
+        </div>
+
+    </div>
+
+    <!-- Create and edit aircraft dialog -->
+
+    <dialog id="aircraft-dialog" class="modal">
+
+        <form id="aircraft-form">
+
+            <div class="modal-header">
+                <h2 id="aircraft-dialog-title">
+                    Add Aircraft
+                </h2>
+
+                <button type="button"
+                        class="close-button"
+                        id="close-aircraft-dialog"
+                        aria-label="Close">
+                    &times;
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="aircraft-id">
+
+                <div id="aircraft-form-error"
+                     class="error-message"
+                     role="alert"
+                     hidden></div>
+
+                <div class="form-group">
+
+                    <label for="aircraft-name">
+                        Aircraft Name
+                    </label>
+
+                    <input id="aircraft-name"
+                           name="name"
+                           type="text"
+                           class="form-control"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="aircraft-model">
+                        Aircraft Model
+                    </label>
+
+                    <input id="aircraft-model"
+                           name="model"
+                           type="text"
+                           class="form-control"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="aircraft-status">
+                        Status
+                    </label>
+
+                    <select id="aircraft-status"
+                            name="status"
+                            class="form-control"
+                            required>
+
+                        <option value="0">Available</option>
+                        <option value="1">Unavailable</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="button button-secondary"
+                        id="cancel-aircraft-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="button button-primary"
+                        id="save-aircraft-button">
+                    Save Aircraft
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Deletion confirmation dialog -->
+
+    <dialog id="delete-dialog" class="modal">
+
+        <div class="modal-header">
+            <h2>Delete Aircraft</h2>
+        </div>
+
+        <div class="modal-body">
+
+            <p id="delete-message"></p>
+
+            <p class="text-muted">
+                This action cannot be undone.
+            </p>
+
+            <div id="delete-error"
+                 class="error-message"
+                 role="alert"
+                 hidden></div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button class="button button-secondary"
+                    id="cancel-delete-button">
+                Cancel
+            </button>
+
+            <button class="button button-danger"
+                    id="confirm-delete-button">
+                Delete Aircraft
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <div id="toast-container"
+         class="toast-container"
+         aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+
+</body>
+</html>
