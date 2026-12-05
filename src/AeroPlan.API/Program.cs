@@ -1,70 +1,73 @@
-using AeroPlan.API.Middleware;
-using AeroPlan.Core.Interfaces;
-using AeroPlan.Core.Services;
 using AeroPlan.Infrastructure.Data;
-using AeroPlan.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
+
+// Create the application builder
 var builder = WebApplication.CreateBuilder(args);
 
-// API services
+// ==================================================
+// SERVICE REGISTRATION
+// ==================================================
+
+// Register API controllers
 builder.Services.AddControllers();
+
+// Register OpenAPI documentation
 builder.Services.AddOpenApi();
 
-// Error handling
+// Register standardized API error responses
 builder.Services.AddProblemDetails();
-builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-// Database configuration
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
-        "Connection string 'DefaultConnection' not found.");
+        ?? throw new InvalidOperationException("Connection string: "
+        + "'DefaultConnection' not found.");
 
 if (string.IsNullOrWhiteSpace(connectionString))
 {
-    throw new InvalidOperationException(
-        "Connection string 'DefaultConnection' is empty.");
+    throw new InvalidOperationException("Connection string: 'DefaultConnection' is empty.");
 }
 
 builder.Services.AddDbContext<AeroPlanDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Repository registrations
-builder.Services.AddScoped<
-    IAircraftRepository,
-    AircraftRepository>();
 
-// Business service registrations
-builder.Services.AddScoped<
-    IAircraftService,
-    AircraftService>();
-
+// Build the application
 var app = builder.Build();
 
-// Error handling middleware
+// ==================================================
+// HTTP REQUEST PIPELINE
+// ==================================================
+
+// Handle unhandled application exceptions
 app.UseExceptionHandler();
+
+// Provide standardized responses for HTTP errors
 app.UseStatusCodePages();
 
-// Development tools
+// Enable OpenAPI documentation in development
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-// HTTP middleware
+// Redirect HTTP requests to HTTPS
 app.UseHttpsRedirection();
 
+// Enable frontend hosting
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+// Enable endpoint routing
 app.UseRouting();
 
-// Controller endpoints
+// Map controller endpoints
 app.MapControllers();
 
+// Start the application
 app.Run();
 
+// Expose the entry point for integration testing
 public partial class Program
 {
 }
