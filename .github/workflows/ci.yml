@@ -43,5 +43,28 @@ jobs:
       - name: Build solution
         run: dotnet build AeroPlan.sln --configuration Release --no-restore
 
+      - name: Initialize SQL Server LocalDB
+        shell: pwsh
+        run: |
+          Get-Command SqlLocalDB.exe -ErrorAction Stop
+
+          SqlLocalDB versions
+
+          if (-not ((SqlLocalDB info) -contains "AeroPlan")) {
+              SqlLocalDB create AeroPlan
+
+              if ($LASTEXITCODE -ne 0) {
+                  throw "Failed to create LocalDB instance."
+              }
+          }
+
+          SqlLocalDB start AeroPlan
+
+          if ($LASTEXITCODE -ne 0) {
+              throw "Failed to start LocalDB instance."
+          }
+
+          SqlLocalDB info AeroPlan
+
       - name: Run automated tests
         run: dotnet test AeroPlan.sln --configuration Release --no-build --verbosity normal
