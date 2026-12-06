@@ -1,3 +1,10 @@
+using AeroPlan.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+using AeroPlan.API.Middleware;
+using AeroPlan.Core.Interfaces;
+using AeroPlan.Core.Services;
+using AeroPlan.Infrastructure.Repositories;
+
 
 // Create the application builder
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +21,26 @@ builder.Services.AddOpenApi();
 
 // Register standardized API error responses
 builder.Services.AddProblemDetails();
+
+// Register the global exception handler
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("Connection string: "
+        + "'DefaultConnection' not found.");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException("Connection string: 'DefaultConnection' is empty.");
+}
+
+builder.Services.AddDbContext<AeroPlanDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+builder.Services.AddScoped<IAircraftRepository, AircraftRepository>();
+builder.Services.AddScoped<IAircraftService, AircraftService>();
+
 
 // Build the application
 var app = builder.Build();

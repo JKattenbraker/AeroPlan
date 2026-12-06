@@ -181,6 +181,70 @@ Run the automated test suite:
 
 ## Disclaimer
 
+### Aircraft Management Interface
+
+![Aircraft Management](docs/screenshots/aircraft-management.png)
+
+## Implemented Features
+
+### Aircraft Management (US-001)
+
+- Create, retrieve, update, and delete aircraft records.
+- Manage aircraft availability.
+- Search aircraft by ID, name, and model.
+- Filter aircraft by availability status.
+- View aircraft inventory statistics.
+- Prevent deletion of aircraft assigned to flight plans.
+- Validate input at both the frontend and backend.
+- Persist aircraft records using SQL Server and Entity Framework Core.
+- Provide standardized API error responses using ProblemDetails.
+
+### Application Infrastructure (TECH-001)
+
+- Layered architecture separating API, Core, and Infrastructure.
+- ASP.NET Core REST API.
+- Entity Framework Core database migrations.
+- Dependency injection and repository pattern.
+- Centralized exception handling and structured logging.
+- Dedicated development and integration testing databases.
+- Automated unit and integration testing with xUnit and Moq.
+- GitHub Actions continuous integration.
+- Responsive, framework-free frontend with reusable JavaScript components.
+
+## Aircraft API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/aircraft` | Retrieve all aircraft |
+| GET | `/api/aircraft/{id}` | Retrieve a specific aircraft |
+| POST | `/api/aircraft` | Create an aircraft |
+| PUT | `/api/aircraft/{id}` | Update an aircraft |
+| DELETE | `/api/aircraft/{id}` | Delete an unassigned aircraft |
+
+## Automated Testing
+
+AeroPlan uses unit tests to verify isolated business logic and integration tests to verify complete API operations against a dedicated SQL Server test database.
+
+Integration tests automatically verify database isolation, apply pending migrations, and clean up tracked test records.
+
+Run the automated test suite:
+
+`dotnet test AeroPlan.sln`
+
+## Development Roadmap
+
+- [x] TECH-001 — Application Infrastructure
+- [x] US-001 — Aircraft Management
+- [ ] US-002 — Flight Plan Management
+- [ ] US-003 — Waypoint Management
+- [ ] US-004 — Flight Plan Validation
+- [ ] US-005 — Validation History
+- [ ] US-006 — Flight Plan Visualization
+- [ ] US-007 — Audit History
+- [ ] US-008 — Dashboard
+
+## Disclaimer
+
 AeroPlan is an educational software engineering project designed to demonstrate simulated aircraft planning and validation concepts. It is not intended for real-world aviation operations or navigation.
 
 ## License
