@@ -1,6 +1,70 @@
-@AeroPlan.API_HostAddress = http://localhost:5274
+@host = https://localhost:7094
+@aircraftId = 7
 
-GET {{AeroPlan.API_HostAddress}}/api/health
+### Health Check
+GET {{host}}/api/health
 Accept: application/json
 
-###
+### Retrieve All Aircraft
+GET {{host}}/api/aircraft
+Accept: application/json
+
+### Retrieve Specific Aircraft
+GET {{host}}/api/aircraft/{{aircraftId}}
+Accept: application/json
+
+### Create Aircraft
+POST {{host}}/api/aircraft
+Content-Type: application/json
+{
+  "name": "Boeing 747",
+  "model": "Boeing",
+  "status": 0
+}
+
+### Update Aircraft
+PUT {{host}}/api/aircraft/{{aircraftId}}
+Content-Type: application/json
+{
+    "name": "Updated Training Aircraft",
+    "model": "Cessna 172",
+    "status": 1
+}
+
+### Delete Aircraft
+DELETE {{host}}/api/aircraft/{{aircraftId}}
+Content-Type: application/json
+
+### Invalid Aircraft Name
+POST {{host}}/api/aircraft
+Content-Type: application/json
+
+{
+    "name": "",
+    "model": "Cessna 172",
+    "status": 0
+}
+
+### Invalid Aircraft Model  
+POST {{host}}/api/aircraft
+Content-Type: application/json
+
+{
+    "name": "Cessna 172",
+    "model": "",
+    "status": 0
+}
+
+### Invalid Aircraft Status  
+POST {{host}}/api/aircraft
+Content-Type: application/json
+
+{
+    "name": "Cessna 172",
+    "model": "Cessna 172",
+    "status": -1
+}
+
+### Nonexistent Aircraft
+GET {{host}}/api/aircraft/2147483647
+Accept: application/json

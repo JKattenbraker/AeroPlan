@@ -23,4 +23,8 @@
     <ProjectReference Include="..\..\src\AeroPlan.API\AeroPlan.API.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Infrastructure\" />
+  </ItemGroup>
+
 </Project>
